@@ -70,7 +70,7 @@ class BasicUNet(nn.Module):
         padding_mode: Literal['zeros', 'replicate', 'reflect'] = 'zeros',
         upsample_mode: Literal['linear', 'transposed', 'nearest'] = 'linear',
         normalizations: Union[Sequence[Union[Callable, str]], Callable, str, None] = None,
-        activations: Union[Sequence[Union[Callable, str]], Callable, str, None] = nn.ReLU,
+        activations: Union[Sequence[Union[Callable, str]], Callable, str, None] = nn.LeakyReLU,
         order: str = 'ca',
         final_activation: Union[str, nn.Module, None] = None,
         skip_connections: bool = True,
@@ -102,7 +102,7 @@ class BasicUNet(nn.Module):
         normalizations : Sequence[Union[Callable, str]], Callable, str, or None, default=None
             Normalization layers to use in each block. Can be a string or a sequence
             of strings specifying normalizations for each layer, or `None` for no normalization.
-        activations : Sequence[Union[Callable, str]], Callable, str, or None, default=nn.ReLU
+        activations : Sequence[Union[Callable, str]], Callable, str, or None, default=nn.LeakyReLU
             Activation functions to use in each block. Can be a callable,
             a string, or a sequence of strings/callables.
         order : str, default='ca'
@@ -314,7 +314,7 @@ class BasicAutoencoder(nn.Module):
         out_channels: int,
         nb_features: Sequence[int] = (16, 16, 16, 16, 16),
         normalizations: Union[Sequence[Union[Callable, str]], Callable, str, None] = None,
-        activations: Union[Sequence[Union[Callable, str]], Callable, str, None] = nn.ReLU,
+        activations: Union[Sequence[Union[Callable, str]], Callable, str, None] = nn.LeakyReLU,
         order: str = 'caca',
         final_activation: Union[str, nn.Module, None] = None,
         padding_mode: str = 'zeros',
@@ -338,7 +338,7 @@ class BasicAutoencoder(nn.Module):
         normalizations : Sequence[Union[Callable, str]], Callable, str, or None, default=None
             Normalization for encoder/decoder blocks: a string, callable, or sequence with one
             entry per level. Use `None` for no normalization.
-        activations : Sequence[Union[Callable, str]], Callable, str, or None, default=nn.ReLU
+        activations : Sequence[Union[Callable, str]], Callable, str, or None, default=nn.LeakyReLU
             Activation for each block: a callable, string, or sequence with one entry per level.
             The latent block uses the deepest level's activation. Use `None` for no activation.
         order : str, default='caca'

@@ -146,7 +146,7 @@ def downsampling_conv_blocks(
     padding: int = 1,
     padding_mode: Literal['zeros', 'replicate', 'reflect'] = 'zeros',
     normalizations: Union[str, nn.Module, None, Sequence[Union[str, nn.Module, None]]] = None,
-    activations: Union[str, nn.Module, Sequence[Union[str, nn.Module, None]]] = "relu",
+    activations: Union[str, nn.Module, Sequence[Union[str, nn.Module, None]]] = "leaky_relu",
     pool_mode: str = "max",
     pool_kernel_size: int = 2,
     order: str = 'nca',
@@ -171,7 +171,7 @@ def downsampling_conv_blocks(
         Padding added to all sides of the input.
     normalizations : list, str, nn.Module, or None, default=None
         Normalization layers for each downsampling conv block.
-    activations : list, str, nn.Module, or None, default='relu'
+    activations : list, str, nn.Module, or None, default='leaky_relu'
         Activation function for each downsampling conv block.
     pool_mode : str, default='max'
         Pooling mode ('max' or 'avg').
@@ -276,7 +276,7 @@ def upsampling_conv_blocks(
     upsample_padding: int = 1,
     scale_factor: int = 2,
     normalizations: Union[str, nn.Module, None, Sequence[Union[str, nn.Module, None]]] = None,
-    activations: Union[str, nn.Module, Sequence[Union[str, nn.Module, None]]] = "relu",
+    activations: Union[str, nn.Module, Sequence[Union[str, nn.Module, None]]] = "leaky_relu",
     order: str = 'nca',
     accepts_skip: bool = True,
     skip_channels: Union[Sequence[int], None] = None,
@@ -311,7 +311,7 @@ def upsampling_conv_blocks(
     normalizations : list, str, nn.Module, or None, default=None
         Normalization layers for each upsampling conv block at each level. If a list, must have the
         same length as nb_features.
-    activations : list, str, nn.Module, or None, default='relu'
+    activations : list, str, nn.Module, or None, default='leaky_relu'
         Activation functions for each upsampling conv block at each level. If a list, must have the
         same length as nb_features.
     order : str, default='nca'

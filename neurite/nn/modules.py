@@ -588,7 +588,7 @@ class DownsampleConvBlock(nn.Module):
         padding: int = 1,
         padding_mode: Literal['zeros', 'replicate', 'reflect'] = 'zeros',
         normalization: Union[str, nn.Module, None] = None,
-        activation: Union[str, nn.Module, None] = "relu",
+        activation: Union[str, nn.Module, None] = "leaky_relu",
         pool_mode: str = "max",
         pool_kernel_size: int = 2,
         order: str = 'nca',
@@ -616,7 +616,7 @@ class DownsampleConvBlock(nn.Module):
             Padding mode for the convolution.
         normalization : str, nn.Module, or None, default=None
             Normalization type.
-        activation : str, nn.Module, or None, default='relu'
+        activation : str, nn.Module, or None, default='leaky_relu'
             Activation type.
         pool_mode : str, default='max'
             Pooling mode ('max' or 'avg').
@@ -723,7 +723,7 @@ class UpsampleConvBlock(nn.Module):
         upsample_padding: int = 1,
         scale_factor: int = 2,
         normalization: Union[str, nn.Module, None] = None,
-        activation: Union[str, nn.Module, None] = "relu",
+        activation: Union[str, nn.Module, None] = "leaky_relu",
         order: str = 'nca',
         accepts_skip: bool = True,
         skip_channels: Union[int, None] = None,
@@ -760,7 +760,7 @@ class UpsampleConvBlock(nn.Module):
             Scale factor for upsampling.
         normalization : str, nn.Module, or None, default=None
             Normalization type.
-        activation : str, nn.Module, or None, default='relu'
+        activation : str, nn.Module, or None, default='leaky_relu'
             Activation type.
         order : str, default='nca'
             The order of operations in the block (normalization -> convolution -> activation).
